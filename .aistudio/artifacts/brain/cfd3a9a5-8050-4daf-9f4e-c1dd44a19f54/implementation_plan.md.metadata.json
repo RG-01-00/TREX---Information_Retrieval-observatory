@@ -1,0 +1,6 @@
+{
+  "summary":  "Implementation plan for Nimbus, a meteorological observatory frontend for an academic Information Retrieval search engine connecting to FastAPI endpoints (/api/search, /api/compare, /api/eval, /api/lsi) with D3.js aerological charts, Three.js procedural sky header, GSAP transitions, Fraunces + JetBrains Mono typography, and a strict four-color editorial design system.",
+  "updatedAt":  "2026-11-29T22:32:47.422934598Z",
+  "requestFeedback":  true,
+  "userFacing":  true
+}

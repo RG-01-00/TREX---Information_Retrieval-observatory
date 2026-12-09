@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nimbus — IR Observatory</title>
+    <meta
+      name="description"
+      content="An academic Information Retrieval observatory frontend for inspecting, comparing, evaluating, and exploring classical, spectral, dense, hybrid, and reranked retrieval models."
+    />
+    <meta property="og:title" content="Nimbus — IR Observatory" />
+    <meta
+      property="og:description"
+      content="An academic Information Retrieval observatory frontend for inspecting, comparing, evaluating, and exploring classical, spectral, dense, hybrid, and reranked retrieval models."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('nimbus-theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var theme = saved === 'dark' || saved === 'light' ? saved : (prefersDark ? 'dark' : 'light');
+          if (theme === 'dark') {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-paper text-ink dark:bg-ink dark:text-paper antialiased selection:bg-signal/20">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+

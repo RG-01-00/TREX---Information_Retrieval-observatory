@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+numpy
+pandas
+scipy
+scikit-learn
+nltk
+sentence-transformers
+ir-datasets

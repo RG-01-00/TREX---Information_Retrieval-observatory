@@ -1,0 +1,6 @@
+{
+  "name": "Nimbus — IR Observatory",
+  "description": "An academic Information Retrieval observatory frontend for inspecting, comparing, evaluating, and exploring classical, spectral, dense, hybrid, and reranked retrieval models.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

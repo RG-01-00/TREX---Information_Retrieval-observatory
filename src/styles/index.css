@@ -1,0 +1,183 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Strict Tailwind v4 theme override:
+ * Only warm archival paper (#F4EFE6), deep ink-blue (#0B1B2B),
+ * signal orange (#E8590C), and muted sky blue (#6B8FA8).
+ * Only Fraunces and JetBrains Mono.
+ */
+@theme {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-paper: #F4EFE6;
+  --color-ink: #0B1B2B;
+  --color-signal: #E8590C;
+  --color-sky: #6B8FA8;
+
+  --font-*: initial;
+  --font-serif: "Fraunces";
+  --font-mono: "JetBrains Mono";
+  --font-sans: "Fraunces";
+
+  --breakpoint-obs: 700px;
+}
+
+:root {
+  --surface: #F4EFE6;
+  --surface-subtle: color-mix(in srgb, #0B1B2B 3.5%, #F4EFE6 96.5%);
+  --foreground: #0B1B2B;
+  /* ~7.4:1 contrast on #F4EFE6 */
+  --foreground-muted: color-mix(in srgb, #0B1B2B 74%, #F4EFE6 26%);
+  --rule: color-mix(in srgb, #0B1B2B 18%, #F4EFE6 82%);
+  --rule-strong: color-mix(in srgb, #0B1B2B 42%, #F4EFE6 58%);
+  --signal: #E8590C;
+  /* ~5.1:1 WCAG AA contrast for small text on #F4EFE6 using only signal + ink */
+  --signal-text: color-mix(in srgb, #E8590C 74%, #0B1B2B 26%);
+  --sky: #6B8FA8;
+  /* ~5.8:1 WCAG AA contrast for sky-tinted text on #F4EFE6 */
+  --sky-text: color-mix(in srgb, #6B8FA8 56%, #0B1B2B 44%);
+  --highlight-bg: color-mix(in srgb, #E8590C 16%, #F4EFE6 84%);
+  color-scheme: light;
+}
+
+.dark {
+  --surface: #0B1B2B;
+  --surface-subtle: color-mix(in srgb, #F4EFE6 4.5%, #0B1B2B 95.5%);
+  --foreground: #F4EFE6;
+  /* ~8.4:1 contrast on #0B1B2B */
+  --foreground-muted: color-mix(in srgb, #F4EFE6 76%, #0B1B2B 24%);
+  --rule: color-mix(in srgb, #F4EFE6 18%, #0B1B2B 82%);
+  --rule-strong: color-mix(in srgb, #F4EFE6 42%, #0B1B2B 58%);
+  --signal: #E8590C;
+  /* ~5.5:1 WCAG AA contrast for small text on #0B1B2B using only signal + paper */
+  --signal-text: color-mix(in srgb, #E8590C 88%, #F4EFE6 12%);
+  --sky: #6B8FA8;
+  /* ~5.8:1 WCAG AA contrast for sky-tinted text on #0B1B2B */
+  --sky-text: color-mix(in srgb, #6B8FA8 82%, #F4EFE6 18%);
+  --highlight-bg: color-mix(in srgb, #E8590C 24%, #0B1B2B 76%);
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    background-color: var(--surface);
+    color: var(--foreground);
+    font-family: "Fraunces";
+    font-feature-settings: "kern" 1, "liga" 1;
+    transition: background-color 240ms ease, color 240ms ease;
+  }
+
+  .dark body {
+    letter-spacing: 0.008em;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--surface);
+    color: var(--foreground);
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: "Fraunces";
+    text-wrap: balance;
+  }
+
+  code,
+  pre,
+  kbd,
+  samp,
+  .font-mono {
+    font-family: "JetBrains Mono";
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 3px;
+  }
+
+  button,
+  [role="tab"],
+  select,
+  input[type="range"] {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+/* Editorial asymmetric grid: 210px instrument rail + primary reading column on >= 700px */
+.observatory-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+}
+
+@media (min-width: 700px) {
+  .observatory-grid {
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 3rem;
+  }
+}
+
+@media (min-width: 1080px) {
+  .observatory-grid {
+    grid-template-columns: 232px minmax(0, 1fr);
+    gap: 3.5rem;
+  }
+}
+
+/* Calibrated range slider for LSI k explorer */
+input[type="range"].instrument-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 1px;
+  background: var(--rule-strong);
+  outline: none;
+}
+
+input[type="range"].instrument-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  background: var(--signal);
+  border: 2px solid var(--surface);
+  cursor: pointer;
+}
+
+input[type="range"].instrument-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 0;
+  background: var(--signal);
+  border: 2px solid var(--surface);
+  cursor: pointer;
+}
+
+/* Aerological D3 chart typography */
+.aerological-chart text {
+  font-family: "JetBrains Mono";
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
