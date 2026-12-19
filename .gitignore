@@ -1,8 +1,19 @@
+# Frontend
 node_modules/
 build/
 dist/
 coverage/
-.DS_Store
-*.log
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Environment variables
 .env*
 !.env.example
+
+# General
+.DS_Store
+*.log

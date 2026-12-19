@@ -53,7 +53,7 @@ def get_cross_encoder():
         _CROSS_ENCODER = CrossEncoder(CROSS_ENCODER_NAME, device=DEVICE)
     return _CROSS_ENCODER
 
-
+#unique hashes for the docs
 def _cache_fingerprint(docs):
     """Hash model version + ordered document IDs and text to prevent stale reuse."""
     digest = hashlib.sha256()
@@ -117,10 +117,13 @@ class VSMRetriever:
             sublinear_tf=False,
             dtype=np.float64,
         )
+
         tf_matrix = self.vectorizer.fit_transform(texts)
         df = np.asarray((tf_matrix > 0).sum(axis=0)).ravel().astype(np.float64)
         self.idf = np.log(self.n_docs / np.maximum(df, 1.0))
+      
         self.tfidf_matrix = tf_matrix.multiply(self.idf).tocsr()
+       
         self.doc_norms = np.sqrt(
             np.asarray(
                 self.tfidf_matrix.multiply(self.tfidf_matrix).sum(axis=1)
@@ -136,6 +139,7 @@ class VSMRetriever:
         })
 
     def encode_query(self, query):
+        
         q_tf = self.vectorizer.transform([query])
         return q_tf.multiply(self.idf).tocsr()
 
